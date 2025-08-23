@@ -1,0 +1,1 @@
+export const HEADER_TABLE_BRAND = ["No", "Title", "Category", "Description"]
