@@ -6,6 +6,13 @@ import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 import React from 'react'
 
+/**
+ * AppSidebar component for main navigation
+ * @description Renders collapsible sidebar with navigation menu
+ * @example
+ * <AppSidebar />
+ */
+
 const AppSidebar = () => {
   const pathname = usePathname()
   return (
