@@ -4,7 +4,7 @@
  */
 
 
-import { ProductsResponse } from "@/types/product";
+import { Product, ProductsResponse } from "@/types/product";
 import { api } from "./client";
 
 export const fetchProducts = async (
@@ -18,5 +18,10 @@ export const fetchProducts = async (
   const { data } = await api.get<ProductsResponse>(endpoint, {
     params: search ? { q: search, limit, skip } : { limit, skip },
   });
+  return data;
+};
+
+export const fetchProductById = async (id: string): Promise<Product> => {
+  const { data } = await api.get<Product>(`/products/${id}`);
   return data;
 };

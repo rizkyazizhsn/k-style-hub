@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/layout/app-sidebar";
@@ -7,13 +7,10 @@ import { Separator } from "@/components/ui/separator";
 import ReactQueryProvider from "@/providers/react-query-provider";
 import AppBreadcrumb from "@/components/layout/app-breadcrumb";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const outfit = Outfit({
+  variable: "--font-outfit",
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   subsets: ["latin"],
 });
 
@@ -30,13 +27,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${outfit.variable} antialiased`}
       >
         <ReactQueryProvider>
           <SidebarProvider>
             <AppSidebar />
             <SidebarInset className="overflow-x-hidden">
-              <header className="sticky top-0 z-50 bg-background/95 flex justify-between h-16 shrink-0 items-center gap-2 transition-[width, height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+              <header className="sticky top-0 z-50 border-b flex justify-between h-16 shrink-0 items-center gap-2 transition-[width, height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
                 <div className="flex items-center gap-2 px-4">
                   <SidebarTrigger className="cursor-pointer" />
                   <Separator
@@ -46,7 +43,7 @@ export default function RootLayout({
                   <AppBreadcrumb />
                 </div>
               </header>
-              <main className="flex flex-1 flex-col items-start gap-4 p-4 pt-0">
+              <main className="flex flex-1 flex-col items-start gap-4 p-4 pt-4 container mx-auto">
                 {children}
               </main>
             </SidebarInset>

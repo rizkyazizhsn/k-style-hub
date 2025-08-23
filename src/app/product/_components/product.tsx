@@ -10,6 +10,8 @@ import { HEADER_TABLE_PRODUCT } from "@/constants/product-constant";
 import { Product, ProductsResponse } from "@/types/product";
 import { fetchProducts } from "@/services/product";
 import { convertIDR } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const ProductManagement = () => {
   const {
@@ -46,6 +48,13 @@ const ProductManagement = () => {
         product.category ?? "-",
         convertIDR(product.price),
         product.stock,
+        <div key={product.id}>
+          <Link href={`/product/${product.id}`}>
+            <Button className="cursor-pointer bg-teal-500 hover:bg-teal-600">
+              Detail
+            </Button>
+          </Link>
+        </div>
       ];
     });
   }, [products?.products, currentPage, currentLimit]);
