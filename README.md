@@ -1,4 +1,54 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Technical Questions
+
+### a. Pemahaman tentang Props dengan TypeScript
+
+Props (Properties) dalam TypeScript adalah cara untuk mendefinisikan tipe data yang dapat diteruskan ke komponen React. Berikut beberapa poin penting:
+
+1. **Type Safety**: TypeScript memastikan tipe data yang dikirim ke komponen sesuai dengan yang didefinisikan
+2. **Dokumentasi Otomatis**: Mendefinisikan tipe props membantu memahami struktur data yang dibutuhkan komponen
+3. **Error Detection**: Menemukan error di waktu kompilasi bukan runtime
+4. **Auto-completion**: IDE dapat memberikan saran properti yang tersedia
+
+Contoh implementasi:
+```typescript
+interface UserProps {
+  name: string;
+  age: number;
+  isActive?: boolean;  // Optional prop
+}
+
+const UserProfile: React.FC<UserProps> = ({ name, age, isActive = true }) => {
+  // Komponen
+};
+```
+
+### b. Pemahaman tentang TanStack
+
+TanStack (sebelumnya dikenal sebagai React Query) adalah kumpulan library open-source untuk pengembangan web modern. Beberapa poin penting:
+
+1. **React Query**: Untuk manajemen state server dan caching
+   - Menangani data fetching, caching, dan state management
+   - Mendukung infinite queries, pagination, dan optimistic updates
+   - Memiliki devtools untuk debugging
+
+2. **TanStack Table**: Library untuk membuat tabel yang powerful
+   - Headless UI untuk kontrol penuh atas UI
+   - Dukungan untuk sorting, filtering, dan pagination
+   - Performa tinggi untuk dataset besar
+
+3. **TanStack Router**: Solusi routing yang type-safe
+   - Type-safe routing dengan dukungan TypeScript
+   - Route-based code splitting
+   - Nested layouts dan routes
+
+4. **Keuntungan Utama**:
+   - Developer experience yang lebih baik
+   - Performa yang dioptimalkan
+   - Komunitas yang aktif dan dokumentasi yang lengkap
+   - Ringan dan modular
 
 ## Getting Started
 

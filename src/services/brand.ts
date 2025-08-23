@@ -4,18 +4,18 @@
  */
 
 
-import { ProductsResponse } from "@/types/brand";
+import { BrandsResponse } from "@/types/brand";
 import { api } from "./client";
 
 export const fetchBrands = async (
   page: number,
   limit: number,
   search: string
-): Promise<ProductsResponse> => {
+): Promise<BrandsResponse> => {
   const skip = Math.max(0, (page - 1) * limit);
   const endpoint = search ? "/products/search" : "/products";
 
-  const { data } = await api.get<ProductsResponse>(endpoint, {
+  const { data } = await api.get<BrandsResponse>(endpoint, {
     params: search ? { q: search, limit, skip } : { limit, skip },
   });
   return data;
