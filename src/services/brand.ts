@@ -7,6 +7,14 @@
 import { BrandsResponse } from "@/types/brand";
 import { api } from "./client";
 
+/**
+ * Fetches brands from the API based on the provided parameters.
+ *
+ * @param {number} page - The page number of the results.
+ * @param {number} limit - The maximum number of results per page.
+ * @param {string} search - The search query to filter the brands.
+ * @return {Promise<BrandsResponse>} The response containing the fetched brands.
+ */
 export const fetchBrands = async (
   page: number,
   limit: number,

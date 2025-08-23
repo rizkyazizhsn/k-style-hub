@@ -57,8 +57,8 @@ const BrandManagement = () => {
   }, [brands?.total, currentLimit]);
 
   return (
-    <div className="w-full">
-      <h1 className="text-2xl font-bold">Brand Management</h1>
+    <div className="w-full bg-white rounded-lg border p-4">
+      <h1 className="text-xl font-bold">Brand Management</h1>
       <div className="flex flex-col lg:flex-row mb-4 gap-2 justify-between w-full mt-3">
         <div className="w-fit">
           <Input placeholder="Search..." onChange={(e) => handleChangeSearch(e.target.value)} />

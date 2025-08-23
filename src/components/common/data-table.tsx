@@ -28,7 +28,7 @@ const DataTable = ({
 }: Props) => {
   return (
     <div className="w-full flex flex-col gap-4">
-      <Card className="p-0">
+      <Card className="p-0 rounded-lg shadow-none">
         <Table className="w-full rounded-lg overflow-hidden">
           <TableHeader className="bg-muted sticky top-0 z-10">
             <TableRow>
