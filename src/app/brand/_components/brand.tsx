@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useDataTable } from "@/hooks/use-data-table";
 import DataTable from "@/components/common/data-table";
 import { HEADER_TABLE_BRAND } from "@/constants/brand-constant";
-import { Product, ProductsResponse } from "@/types/brand";
+import { Brand, BrandsResponse } from "@/types/brand";
 import Image from "next/image";
 
 const BrandManagement = () => {
@@ -22,13 +22,13 @@ const BrandManagement = () => {
   const {
     data: brands,
     isLoading,
-  } = useQuery<ProductsResponse>({
+  } = useQuery<BrandsResponse>({
     queryKey: ["brands", currentPage, currentLimit, currentSearch],
     queryFn: () => fetchBrands(currentPage, currentLimit, currentSearch),
   });
 
   const filteredData = useMemo(() => {
-    return (brands?.products || []).map((brand: Product, index: number) => {
+    return (brands?.products || []).map((brand: Brand, index: number) => {
       return [
         currentLimit * (currentPage - 1) + index + 1,
         <div key={brand.id} className="flex items-center gap-2">

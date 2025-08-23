@@ -1,16 +1,20 @@
 /**
  * @fileoverview Type Definitions for Brand
+ * 
+ * Brand type fetched from the Product endpoint as there is no dedicated endpoint for Brand.
+ * The Product endpoint is used to fetch products which includes brand information.
+ *
  * @module types/brand
  * @description This module defines the type `Product` which is used to represent a brand.
  * @requires module:@/constants/brand-constant
- * @requires module:@/types/product
+ * @requires module:@/types/brand
  * @requires module:@/services/brand
  * @requires module:@/hooks/use-data-table
  * @remarks The `Product` type is used to represent a brand because the API currently does not provide a separate endpoint for brands.
  */
 
 
-export interface Product {
+export interface Brand {
   id: number;
   title: string;
   description: string;
@@ -56,8 +60,8 @@ export interface Meta {
   qrCode: string;
 }
 
-export interface ProductsResponse {
-  products: Product[];
+export interface BrandsResponse {
+  products: Brand[];
   total: number;
   skip: number;
   limit: number;
