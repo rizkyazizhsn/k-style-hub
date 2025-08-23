@@ -1,0 +1,1 @@
+export const HEADER_TABLE_PRODUCT = ["No", "Title", "Brand", "Category", "Price", "Stock"]

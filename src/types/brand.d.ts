@@ -1,10 +1,12 @@
 /**
  * @fileoverview Type Definitions for Brand
  * @module types/brand
+ * @description This module defines the type `Product` which is used to represent a brand.
  * @requires module:@/constants/brand-constant
  * @requires module:@/types/product
  * @requires module:@/services/brand
  * @requires module:@/hooks/use-data-table
+ * @remarks The `Product` type is used to represent a brand because the API currently does not provide a separate endpoint for brands.
  */
 
 
